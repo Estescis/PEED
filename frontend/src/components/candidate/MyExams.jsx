@@ -72,7 +72,9 @@ const MyExams = ({ setActiveView }) => {
     if (selectedExam) {
         return (
             <TakeExam
-                examId={selectedExam}
+                examId={selectedExam.exam.idExam}
+                idAssigned={selectedExam.idAssigned}
+                onBack={() => setSelectedExam(null)}
             />
         );
     }
@@ -122,7 +124,7 @@ const MyExams = ({ setActiveView }) => {
                                 <button
                                     type="button"
                                     className="btn-start-exam"
-                                    onClick={() => setSelectedExam(assignment.exam.idExam)}
+                                    onClick={() => setSelectedExam(assignment)}
                                 >
                                     Iniciar examen
                                 </button>

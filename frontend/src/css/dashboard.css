@@ -925,3 +925,455 @@ BOTÓN INICIAR EXAMEN
 .btn-submit-exam:hover {
     background: #243f82;
 }
+
+/* ========================================= */
+/* HISTORIAL DEL CANDIDATO */
+/* ========================================= */
+
+.history-container {
+    width: 100%;
+}
+
+/* ========================================= */
+/* BARRA DE BÚSQUEDA */
+/* ========================================= */
+
+.history-search {
+    width: 100%;
+    max-width: 500px;
+
+    margin-top: 22px;
+    margin-bottom: 25px;
+
+    display: flex;
+    align-items: center;
+
+    background: #ffffff;
+
+    border: 1px solid #dfe5e5;
+    border-radius: 10px;
+
+    padding: 0 15px;
+
+    box-sizing: border-box;
+}
+
+.history-search .material-symbols-outlined {
+    color: #777777;
+    font-size: 22px;
+}
+
+.history-search input {
+    width: 100%;
+
+    border: none;
+    outline: none;
+
+    padding: 13px 10px;
+
+    font-family: inherit;
+    font-size: 14px;
+
+    color: #333333;
+
+    background: transparent;
+}
+
+.history-search input::placeholder {
+    color: #999999;
+}
+
+/* ========================================= */
+/* CONTENEDOR DE LA TABLA */
+/* ========================================= */
+
+.history-table-container {
+    width: 100%;
+
+    background: #ffffff;
+
+    border: 1px solid #e5e7eb;
+    border-radius: 12px;
+
+    overflow-x: auto;
+
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.05);
+}
+
+/* ========================================= */
+/* TABLA */
+/* ========================================= */
+
+.history-table {
+    width: 100%;
+
+    border-collapse: collapse;
+
+    min-width: 750px;
+}
+
+/* ========================================= */
+/* ENCABEZADOS */
+/* ========================================= */
+
+.history-table thead {
+    background: #f5f8f8;
+}
+
+.history-table th {
+    padding: 16px 18px;
+
+    text-align: left;
+
+    font-size: 14px;
+    font-weight: 600;
+
+    color: #333333;
+
+    border-bottom: 1px solid #e5e7eb;
+
+    white-space: nowrap;
+}
+
+/* ========================================= */
+/* FILAS */
+/* ========================================= */
+
+.history-table tbody tr {
+    transition: background 0.2s ease;
+}
+
+.history-table tbody tr:hover {
+    background: #f8fbfb;
+}
+
+.history-table td {
+    padding: 16px 18px;
+
+    font-size: 14px;
+
+    color: #555555;
+
+    border-bottom: 1px solid #eeeeee;
+
+    white-space: nowrap;
+}
+
+/* Última fila sin borde inferior */
+
+.history-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+/* ========================================= */
+/* NOMBRE DEL EXAMEN */
+/* ========================================= */
+
+.history-table .exam-name {
+    font-weight: 600;
+    color: #333333;
+}
+
+/* ========================================= */
+/* ESTADO */
+/* ========================================= */
+
+.history-status {
+    display: inline-block;
+
+    padding: 5px 10px;
+
+    border-radius: 20px;
+
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.history-status.completed {
+    background: #e3f5f2;
+    color: #347d76;
+}
+
+.history-status.incomplete {
+    background: #f5e8e8;
+    color: #a34d4d;
+}
+
+/* ========================================= */
+/* PUNTAJE */
+/* ========================================= */
+
+.history-score {
+    font-weight: 600;
+    color: #347d76;
+}
+
+/* ========================================= */
+/* SIN RESULTADOS */
+/* ========================================= */
+
+.history-empty {
+    text-align: center !important;
+
+    padding: 30px !important;
+
+    color: #777777 !important;
+}
+
+/* ========================================= */
+/* RESPONSIVE */
+/* ========================================= */
+
+@media (max-width: 900px) {
+
+    .history-search {
+        max-width: 100%;
+    }
+
+    .history-table-container {
+        overflow-x: auto;
+    }
+
+}
+
+/* ========================================= */
+/* RESULTADOS DEL ADMINISTRADOR */
+/* ========================================= */
+
+.results-container {
+    width: 100%;
+}
+
+/* ========================================= */
+/* BARRA DE BÚSQUEDA */
+/* ========================================= */
+
+.results-search {
+    width: 100%;
+    max-width: 500px;
+
+    margin-top: 22px;
+    margin-bottom: 25px;
+
+    display: flex;
+    align-items: center;
+
+    background: #ffffff;
+
+    border: 1px solid #dfe5e5;
+    border-radius: 10px;
+
+    padding: 0 15px;
+
+    box-sizing: border-box;
+}
+
+.results-search .material-symbols-outlined {
+    color: #777777;
+    font-size: 22px;
+}
+
+.results-search input {
+    width: 100%;
+
+    border: none;
+    outline: none;
+
+    padding: 13px 10px;
+
+    font-family: inherit;
+    font-size: 14px;
+
+    color: #333333;
+
+    background: transparent;
+}
+
+.results-search input::placeholder {
+    color: #999999;
+}
+
+/* ========================================= */
+/* CONTENEDOR DE LA TABLA */
+/* ========================================= */
+
+.results-table-container {
+    width: 100%;
+
+    background: #ffffff;
+
+    border: 1px solid #e5e7eb;
+    border-radius: 12px;
+
+    overflow-x: auto;
+
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.05);
+}
+
+/* ========================================= */
+/* TABLA */
+/* ========================================= */
+
+.results-table {
+    width: 100%;
+
+    border-collapse: collapse;
+
+    min-width: 950px;
+}
+
+/* ========================================= */
+/* ENCABEZADOS */
+/* ========================================= */
+
+.results-table thead {
+    background: #f5f8f8;
+}
+
+.results-table th {
+    padding: 16px 18px;
+
+    text-align: left;
+
+    font-size: 14px;
+    font-weight: 600;
+
+    color: #333333;
+
+    border-bottom: 1px solid #e5e7eb;
+
+    white-space: nowrap;
+}
+
+/* ========================================= */
+/* FILAS */
+/* ========================================= */
+
+.results-table tbody tr {
+    transition: background 0.2s ease;
+}
+
+.results-table tbody tr:hover {
+    background: #f8fbfb;
+}
+
+.results-table td {
+    padding: 16px 18px;
+
+    font-size: 14px;
+
+    color: #555555;
+
+    border-bottom: 1px solid #eeeeee;
+
+    white-space: nowrap;
+}
+
+/* Última fila sin borde */
+
+.results-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+/* ========================================= */
+/* NOMBRE DEL CANDIDATO */
+/* ========================================= */
+
+.results-table .candidate-name {
+    font-weight: 600;
+    color: #333333;
+}
+
+/* ========================================= */
+/* NOMBRE DEL EXAMEN */
+/* ========================================= */
+
+.results-table .exam-name {
+    font-weight: 600;
+    color: #333333;
+}
+
+/* ========================================= */
+/* ESTADO */
+/* ========================================= */
+
+.results-status {
+    display: inline-block;
+
+    padding: 5px 10px;
+
+    border-radius: 20px;
+
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.results-status.completed {
+    background: #e3f5f2;
+    color: #347d76;
+}
+
+.results-status.incomplete {
+    background: #f5e8e8;
+    color: #a34d4d;
+}
+
+/* ========================================= */
+/* PUNTAJE */
+/* ========================================= */
+
+.results-score {
+    font-weight: 600;
+    color: #347d76;
+}
+
+/* ========================================= */
+/* BOTÓN VER RESULTADO */
+/* ========================================= */
+
+.btn-view-result {
+    border: none;
+
+    padding: 8px 12px;
+
+    border-radius: 7px;
+
+    background: #7ab5b1;
+    color: #ffffff;
+
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 600;
+
+    cursor: not-allowed;
+
+    opacity: 0.55;
+}
+
+/* ========================================= */
+/* SIN RESULTADOS */
+/* ========================================= */
+
+.results-empty {
+    text-align: center !important;
+
+    padding: 30px !important;
+
+    color: #777777 !important;
+}
+
+/* ========================================= */
+/* RESPONSIVE */
+/* ========================================= */
+
+@media (max-width: 900px) {
+
+    .results-search {
+        max-width: 100%;
+    }
+
+    .results-table-container {
+        overflow-x: auto;
+    }
+
+}
