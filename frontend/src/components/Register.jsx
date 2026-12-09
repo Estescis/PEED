@@ -465,7 +465,7 @@ const Register = () => {
                                 disabled={!formData.department}
                             >
                                 <option value="">Selecciona Ciudad</option>
-                                <option value="1">Cali</option>
+                                <option value="150">Cali</option>
                                 <option value="2">Medellín</option>
                             </select>
 
@@ -570,7 +570,7 @@ const Register = () => {
                                 disabled={!formData.dept_company}
                             >
                                 <option value="">Ciudad</option>
-                                <option value="1">Cali</option>
+                                <option value="150">Cali</option>
                                 <option value="2">Medellín</option>
                             </select>
 
