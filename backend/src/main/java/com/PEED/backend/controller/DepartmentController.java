@@ -13,6 +13,7 @@ import java.util.List;
 
 // Indica que esta clase funcionará como controlador REST
 @RestController
+@CrossOrigin(origins = "http://localhost:5173")
 
 // Define la ruta principal del controlador
 @RequestMapping("/department")

@@ -1,13 +1,17 @@
 import React from 'react';
 import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
 
-//Layout de mi Index
+// Sistema global de notificaciones
+import { ToastContainer } from 'react-toastify';
+import 'react-toastify/dist/ReactToastify.css';
+
+// Layout de mi Index
 import Layout from './components/Layout';
 
-//Componentes de mi Index
+// Componentes de mi Index
 import Home from './components/Home';
 
-// Componentes de mi Nav
+// Componentes de navegación
 import Support from './components/Support';
 import About from './components/About';
 import Notices from './components/Notices';
@@ -17,22 +21,32 @@ import Functions from './components/Functions';
 import Login from './components/Login';
 import Register from './components/Register';
 
-// Componentes DashBoard
+// Componentes Dashboard
 import Dashboard from './components/dashboard/Dashboard';
 
 // Componente de ruta protegida
 import ProtectedRoute from './components/ProtectedRoute';
 
-// Rutas protegidas según el rol
-import AdminRoute from "./components/AdminRoute";
-import CandidateRoute from "./components/CandidateRoute";
-
 function App() {
-
   return (
     <Router>
+
+      {/* Contenedor global de notificaciones */}
+      <ToastContainer
+        position="top-right"
+        autoClose={3500}
+        hideProgressBar={false}
+        newestOnTop
+        closeOnClick
+        pauseOnFocusLoss
+        draggable
+        pauseOnHover
+        theme="light"
+      />
+
       <Routes>
-        {/* --- GRUPO CON NAVEGACIÓN (Layout Principal) --- */}
+
+        {/* Navegación principal */}
         <Route path="/" element={<Layout />}>
           <Route index element={<Home />} />
           <Route path="support" element={<Support />} />
@@ -41,16 +55,23 @@ function App() {
           <Route path="functions" element={<Functions />} />
         </Route>
 
-        {/* Rutas que NO usan el Layout */}
-          <Route path="/login" element={<Login />} />
-          <Route path='/register' element={<Register />} />
+        {/* Rutas externas al Layout */}
+        <Route path="/login" element={<Login />} />
+        <Route path="/register" element={<Register />} />
 
-        {/* --- GRUPO CON NAVEGACIÓN (Layout Dashboard) --- */}
-        <Route path="/dashboard" element={<ProtectedRoute> <Dashboard /> </ProtectedRoute>}/>
+        {/* Dashboard protegido */}
+        <Route
+          path="/dashboard"
+          element={
+            <ProtectedRoute>
+              <Dashboard />
+            </ProtectedRoute>
+          }
+        />
 
       </Routes>
     </Router>
   );
 }
 
-export default App
+export default App;

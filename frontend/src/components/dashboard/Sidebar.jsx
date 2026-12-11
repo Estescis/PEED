@@ -1,18 +1,27 @@
 import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
+import { toast } from 'react-toastify';
 import '../../css/dashboard.css';
 
 const Sidebar = ({ isCollapsed, toggleSidebar, setActiveView, userRole }) => {
     const [showSubmenu, setShowSubmenu] = useState(false);
     const navigate = useNavigate();
 
+    // =====================================================
+    // CERRAR SESIÓN
+    // =====================================================
     const handleLogout = () => {
 
         // Elimina el usuario guardado en el navegador
         localStorage.removeItem("usuarioLogueado");
 
-        // Redirige al login
+        // Redirige al inicio de sesión
         navigate('/login');
+
+        // Notifica que la sesión se cerró correctamente
+        toast.success("Has finalizado tu sesión.", {
+            toastId: "logout-success"
+        });
     };
 
     return (

@@ -10,6 +10,7 @@ import com.PEED.backend.service.UserService;
 import org.springframework.web.bind.annotation.*;
 
 import com.PEED.backend.dto.UserResponseDTO;
+import com.PEED.backend.dto.UserRegistrationDTO;
 
 import java.util.List;
 
@@ -36,9 +37,29 @@ public class UserController {
     // =========================
     // URL: POST /user/new
     @PostMapping("/new")
-    public User newUser(@RequestBody User user) {
-        // Envía el objeto al servicio para guardarlo en la BD
-        return this.userService.newUser(user);
+    public User newUser(@RequestBody UserRegistrationDTO datos) {
+        // Envía los datos del registro al servicio
+        return this.userService.newUser(datos);
+    }
+
+    // =========================
+    // VALIDAR IDENTIFICACIÓN EXISTENTE
+    // =========================
+    // URL: GET /user/check-identification/{identification}
+    @GetMapping("/check-identification/{identification}")
+    public boolean checkIdentification(
+        @PathVariable String identification
+    ) {
+        return userService.existsByIdentification(identification);
+    }
+
+    // =====================================================
+    // VALIDAR CORREO ELECTRÓNICO EXISTENTE
+    // =====================================================
+    // URL: GET /user/check-email?email=usuario@correo.com
+    @GetMapping("/check-email")
+    public boolean checkEmail(@RequestParam String email) {
+        return userService.existsByEmail(email);
     }
     
     // =========================

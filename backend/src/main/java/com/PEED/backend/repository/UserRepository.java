@@ -1,20 +1,33 @@
 package com.PEED.backend.repository;
 
-// Importa la entidad User para trabajar con ella en la BD
+// Importa la entidad User para trabajar en la BD
 import com.PEED.backend.model.User;
 import com.PEED.backend.model.enums.UserType;
 
-// Importa JpaRepository de Spring Data JPA
-// para acceder a métodos CRUD automáticos
+// Importaciones de Spring Data JPA
 import org.springframework.data.jpa.repository.JpaRepository;
 
 import java.util.List;
 import java.util.Optional;
-// Define una interfaz llamada UserRepository
-// que hereda de JpaRepository
+
+// Repositorio de usuarios
 public interface UserRepository extends JpaRepository<User, Long> {
-    // JpaRepository proporciona métodos como save(), findById(), findAll(), deleteById(), etc.
-    // No es necesario escribir código adicional para estas operaciones básicas
+
+    // Buscar usuario por número de identificación
     Optional<User> findByIdentification(String identification);
+
+    // Comprobar si una identificación ya está registrada
+    boolean existsByIdentification(String identification);
+
+    // Comprobar si una identificación pertenece a otro usuario
+    boolean existsByIdentificationAndIduserNot(
+        String identification,
+        Long iduser
+    );
+
+    // Comprobar si un correo electrónico ya está registrado
+    boolean existsByEmail(String email);
+
+    // Consultar usuarios por tipo
     List<User> findByUserType(UserType userType);
 }

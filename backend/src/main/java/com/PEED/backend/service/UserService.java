@@ -7,11 +7,12 @@ import com.PEED.backend.model.User;
 import java.util.List;
 
 import com.PEED.backend.dto.UserResponseDTO;
+import com.PEED.backend.dto.UserRegistrationDTO;
 
 public interface UserService {
 
     // Método para guardar un nuevo User
-    User newUser(User newUser);
+    User newUser(UserRegistrationDTO newUser);
     
     // Método para consultar todos los Users
     List<User> getAll();
@@ -27,4 +28,10 @@ public interface UserService {
 
     // LOGIN: Método para autenticar un usuario
     UserResponseDTO login(String identification, String password);
+
+    // CONSULTAR SI LA IDENTIFICACIÓN YA EXISTE
+    boolean existsByIdentification(String identification);
+
+    // CONSULTAR SI EL CORREO ELECTRÓNICO YA EXISTE
+    boolean existsByEmail(String email);
 }
